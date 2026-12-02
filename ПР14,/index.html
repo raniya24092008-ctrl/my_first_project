@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Практическая работа №14 — Fetch API. Студент: Губайдуллина Рания.">
+  <title>ПР14 — Работа с Fetch API | Губайдуллина Рания</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Практическая работа №14 |
+  <header class="page-header">
+    <p class="page-header__badge">Практическая работа №14</p>
+    <h1 class="page-header__title">Работа с Fetch API</h1>
+    <p class="page-header__subtitle">
+      Губайдуллина Рания · JSONPlaceholder · только стандартные Web API
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ ЗАДАНИЕ 1: GET ============ -->
+    <section class="card" aria-labelledby="task-1-title">
+      <h2 class="card__title" id="task-1-title">
+        <span class="card__number">1</span> Базовые GET-запросы
+      </h2>
+      <p class="card__lead">Простой запрос, получение списка и разбор ошибок сети и HTTP.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-get">GET /posts/1</button>
+        <button type="button" class="btn" id="fetch-json">GET /users</button>
+        <button type="button" class="btn btn--danger" id="fetch-error">Тест ошибок</button>
+      </div>
+
+      <div class="output" id="get-output">
+        <p class="output__hint">Нажмите кнопку, чтобы выполнить запрос.</p>
+      </div>
+
+      <div class="cards-grid" id="get-data"></div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 2: CRUD ============ -->
+    <section class="card" aria-labelledby="task-2-title">
+      <h2 class="card__title" id="task-2-title">
+        <span class="card__number">2</span> POST, PUT, PATCH, DELETE
+      </h2>
+      <p class="card__lead">Создание, полное и частичное обновление, удаление ресурса.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-post">POST</button>
+        <button type="button" class="btn" id="fetch-put">PUT</button>
+        <button type="button" class="btn" id="fetch-patch">PATCH</button>
+        <button type="button" class="btn btn--danger" id="fetch-delete">DELETE</button>
+      </div>
+
+      <div class="output" id="crud-output">
+        <p class="output__hint">Выберите HTTP-метод.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 3: ЗАГОЛОВКИ И ПАРАМЕТРЫ ============ -->
+    <section class="card" aria-labelledby="task-3-title">
+      <h2 class="card__title" id="task-3-title">
+        <span class="card__number">3</span> Заголовки и параметры
+      </h2>
+      <p class="card__lead">Кастомные заголовки, авторизация, URLSearchParams и таймаут.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-headers">Кастомные заголовки</button>
+        <button type="button" class="btn" id="fetch-auth">Авторизация</button>
+        <button type="button" class="btn" id="fetch-params">URLSearchParams</button>
+        <button type="button" class="btn" id="fetch-timeout">Таймаут 3 с</button>
+      </div>
+
+      <div class="output" id="headers-output">
+        <p class="output__hint">Заголовки и параметры запроса появятся здесь.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 4: ОБРАБОТКА ОТВЕТОВ ============ -->
+    <section class="card" aria-labelledby="task-4-title">
+      <h2 class="card__title" id="task-4-title">
+        <span class="card__number">4</span> Обработка ответов
+      </h2>
+      <p class="card__lead">Статусы, заголовки ответа, бинарные данные и FormData.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-status">Проверить статусы</button>
+        <button type="button" class="btn" id="fetch-read-headers">Заголовки ответа</button>
+        <button type="button" class="btn" id="fetch-blob">Загрузить Blob</button>
+        <button type="button" class="btn" id="fetch-formdata">FormData</button>
+      </div>
+
+      <div class="output" id="response-output">
+        <p class="output__hint">Здесь появятся статус, заголовки или изображение.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 5: ОШИБКИ ============ -->
+    <section class="card" aria-labelledby="task-5-title">
+      <h2 class="card__title" id="task-5-title">
+        <span class="card__number">5</span> Обработка ошибок
+      </h2>
+      <p class="card__lead">Сетевые ошибки, HTTP-ошибки, отмена и повторные попытки.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn btn--danger" id="fetch-network-error">Сетевая ошибка</button>
+        <button type="button" class="btn btn--danger" id="fetch-http-error">HTTP 404</button>
+        <button type="button" class="btn" id="fetch-abort">Отменяемый запрос</button>
+        <button type="button" class="btn btn--ghost" id="fetch-cancel">Отменить запрос</button>
+        <button type="button" class="btn" id="fetch-retry">Retry с backoff</button>
+      </div>
+
+      <div class="output" id="error-output">
+        <p class="output__hint">Здесь видно, чем отличаются типы ошибок.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 6: ПАРАЛЛЕЛЬНЫЕ ЗАПРОСЫ ============ -->
+    <section class="card" aria-labelledby="task-6-title">
+      <h2 class="card__title" id="task-6-title">
+        <span class="card__number">6</span> Параллельные запросы
+      </h2>
+      <p class="card__lead">Promise.all, Promise.race и последовательная цепочка.</p>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-promise-all">Promise.all</button>
+        <button type="button" class="btn" id="fetch-promise-race">Promise.race</button>
+        <button type="button" class="btn" id="fetch-sequential">Последовательно</button>
+      </div>
+
+      <div class="output" id="parallel-output">
+        <p class="output__hint">Сравните время выполнения параллельных и последовательных запросов.</p>
+      </div>
+    </section>
+
+    <!-- ============ ЗАДАНИЕ 7: РЕАЛЬНЫЕ СЦЕНАРИИ ============ -->
+    <section class="card" aria-labelledby="task-7-title">
+      <h2 class="card__title" id="task-7-title">
+        <span class="card__number">7</span> Реальные сценарии
+      </h2>
+      <p class="card__lead">Профиль с постами, поиск, загрузка файла и кэширование.</p>
+
+      <div class="search-row">
+        <label class="search-row__label" for="search-query">Поисковый запрос</label>
+        <input class="search-row__input" id="search-query" type="search" value="javascript"
+               placeholder="Например: qui, est, javascript" autocomplete="off">
+      </div>
+
+      <div class="card__actions">
+        <button type="button" class="btn" id="fetch-user-posts">Пользователь + посты</button>
+        <button type="button" class="btn" id="fetch-search">Поиск постов</button>
+        <button type="button" class="btn" id="fetch-upload">Загрузка файла</button>
+        <button type="button" class="btn" id="fetch-cache">Кэш (TTL)</button>
+      </div>
+
+      <div class="output" id="real-output">
+        <p class="output__hint">Выберите сценарий.</p>
+      </div>
+    </section>
+
+    <!-- ============ ТЕСТЫ ============ -->
+    <section class="card card--tests" aria-labelledby="task-tests-title">
+      <h2 class="card__title" id="task-tests-title">
+        <span class="card__number">✓</span> Тесты
+      </h2>
+      <p class="card__lead">
+        Тесты на чистом JS запускаются автоматически и пишут результат в консоль
+        (<code>F12 → Console</code>). Здесь — краткая сводка.
+      </p>
+
+      <div class="card__actions">
+        <button type="button" class="btn btn--accent" id="run-tests">Запустить тесты заново</button>
+      </div>
+
+      <div class="output output--summary" id="test-summary">
+        <p class="output__hint">Ожидание запуска тестов…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>ПР14 · Fetch API данные: jsonplaceholder.typicode.com</p>
+  </footer>
+
+  <script src="fetch-tasks.js"></script>
+  <script src="fetch-tests.js"></script>
+</body>
+</html>
